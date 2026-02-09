@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شرکت نمونه</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f5f5f5; direction: rtl;}
+    header {background:#0d47a1; color:white; padding:20px;}
+    nav {display:flex; justify-content:space-between; align-items:center;}
+    nav select {padding:5px;}
+    main {padding:40px; background:white; max-width:1000px; margin:30px auto; border-radius:8px;}
+    section {margin-bottom:40px;}
+    footer {background:#222; color:#ccc; text-align:center; padding:20px;}
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1 id="companyName">شرکت نمونه</h1>
+      <select onchange="changeLang(this.value)">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文</option>
+      </select>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 id="aboutTitle">درباره ما</h2>
+      <p id="aboutText">ما یک شرکت حرفه‌ای در زمینه طراحی وب و راهکارهای دیجیتال هستیم.</p>
+    </section>
+
+    <section>
+      <h2 id="servicesTitle">خدمات ما</h2>
+      <p id="servicesText">طراحی وب‌سایت شرکتی، فروشگاهی و سیستم‌های اختصاصی.</p>
+    </section>
+
+    <section>
+      <h2 id="contactTitle">تماس با ما</h2>
+      <p id="contactText">ایمیل: info@example.com</p>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText">© 2026 شرکت نمونه</p>
+  </footer>
+
+  <script>
+    const translations = {
+      fa: {
+        dir: 'rtl',
+        companyName: 'شرکت نمونه',
+        aboutTitle: 'درباره ما',
+        aboutText: 'ما یک شرکت حرفه‌ای در زمینه طراحی وب و راهکارهای دیجیتال هستیم.',
+        servicesTitle: 'خدمات ما',
+        servicesText: 'طراحی وب‌سایت شرکتی، فروشگاهی و سیستم‌های اختصاصی.',
+        contactTitle: 'تماس با ما',
+        contactText: 'ایمیل: info@example.com',
+        footerText: '© 2026 شرکت نمونه'
+      },
+      en: {
+        dir: 'ltr',
+        companyName: 'Sample Company',
+        aboutTitle: 'About Us',
+        aboutText: 'We are a professional company providing web and digital solutions.',
+        servicesTitle: 'Services',
+        servicesText: 'Corporate websites, e-commerce and custom systems.',
+        contactTitle: 'Contact Us',
+        contactText: 'Email: info@example.com',
+        footerText: '© 2026 Sample Company'
+      },
+      de: { dir:'ltr', companyName:'Beispielfirma', aboutTitle:'Über uns', aboutText:'Wir bieten professionelle Weblösungen.', servicesTitle:'Dienstleistungen', servicesText:'Webdesign und individuelle Systeme.', contactTitle:'Kontakt', contactText:'E-Mail: info@example.com', footerText:'© 2026 Beispielfirma'},
+      fr: { dir:'ltr', companyName:'Société Exemple', aboutTitle:'À propos', aboutText:'Solutions web professionnelles.', servicesTitle:'Services', servicesText:'Sites et systèmes personnalisés.', contactTitle:'Contact', contactText:'Email: info@example.com', footerText:'© 2026 Société Exemple'},
+      es: { dir:'ltr', companyName:'Empresa Ejemplo', aboutTitle:'Sobre Nosotros', aboutText:'Soluciones digitales profesionales.', servicesTitle:'Servicios', servicesText:'Diseño web corporativo.', contactTitle:'Contacto', contactText:'Correo: info@example.com', footerText:'© 2026 Empresa Ejemplo'},
+      it: { dir:'ltr', companyName:'Azienda Esempio', aboutTitle:'Chi siamo', aboutText:'Soluzioni web professionali.', servicesTitle:'Servizi', servicesText:'Siti aziendali e personalizzati.', contactTitle:'Contatti', contactText:'Email: info@example.com', footerText:'© 2026 Azienda Esempio'},
+      ru: { dir:'ltr', companyName:'Пример Компания', aboutTitle:'О нас', aboutText:'Профессиональные веб-решения.', servicesTitle:'Услуги', servicesText:'Корпоративные сайты.', contactTitle:'Контакты', contactText:'Email: info@example.com', footerText:'© 2026 Пример Компания'},
+      tr: { dir:'ltr', companyName:'Örnek Şirket', aboutTitle:'Hakkımızda', aboutText:'Profesyonel web çözümleri.', servicesTitle:'Hizmetler', servicesText:'Kurumsal web tasarım.', contactTitle:'İletişim', contactText:'E-posta: info@example.com', footerText:'© 2026 Örnek Şirket'},
+      ar: { dir:'rtl', companyName:'شركة نموذجية', aboutTitle:'من نحن', aboutText:'حلول ويب احترافية.', servicesTitle:'الخدمات', servicesText:'تصميم مواقع الشركات.', contactTitle:'اتصل بنا', contactText:'البريد: info@example.com', footerText:'© 2026 شركة نموذجية'},
+      zh: { dir:'ltr', companyName:'示例公司', aboutTitle:'关于我们', aboutText:'专业的网站解决方案。', servicesTitle:'服务', servicesText:'企业网站设计。', contactTitle:'联系我们', contactText:'邮箱: info@example.com', footerText:'© 2026 示例公司'}
+    };
+
+    function changeLang(lang) {
+      const t = translations[lang];
+      document.body.style.direction = t.dir;
+      for (const key in t) {
+        if (key !== 'dir') document.getElementById(key).innerText = t[key];
+      }
+    }
+  </script>
+</body>
+<script>
+  const userLang = navigator.language.slice(0,2);
+  if (translations[userLang]) {
+    changeLang(userLang);
+  }
+</script>
+
+</html>
